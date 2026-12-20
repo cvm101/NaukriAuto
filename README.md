@@ -1,8 +1,15 @@
 # Profile Refresher & Auto-Apply
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A Playwright bot that keeps your Naukri (and optionally Instahyre) profile
 fresh and applies to matching jobs for you — while never submitting an answer
 it does not already know.
+
+Built as a personal job-hunt tool, released as a template: clone it, fill in
+your own facts and filters, and it works the same way for you. The repository
+ships **zero personal data** — everything about you is created locally on
+first run (see [Privacy model](#privacy-model)).
 
 ## What it does
 
@@ -33,6 +40,11 @@ Everything personal stays on your machine and is git-ignored:
 | `state.json`, `logs/` | run history and audit trail |
 | `browser-profile/` | your signed-in session cookies |
 
+**The repository itself carries nothing personal.** What git tracks is the
+code, blank templates and mock test pages — no answers, no filters, no logs,
+no resumes, no browser session. Everything in the table above is git-ignored
+and never leaves your machine.
+
 The repo ships `config.example.json` and `answers.seed.json` templates. On
 first run they are copied to the real (ignored) files, which you then fill in.
 
@@ -45,6 +57,8 @@ asks you, exactly like an unknown question.
 ## Quick start (macOS / Linux)
 
 ```bash
+git clone https://github.com/cvm101/profile-refresher.git
+cd profile-refresher
 bash install.sh        # venv + Playwright + Chromium
 bash login.sh          # sign in once; the session is reused after
 bash answers.sh --fill # fill your facts (experience, CTC, notice period…)
@@ -144,7 +158,16 @@ Multiple-choice questions pick the option whose text matches the answer
 ## Tests
 
 ```bash
-.venv/bin/python selftest.py   # pure-logic suites (match rules, answer bank, sync merge)
+.venv/bin/python selftest.py   # everything, including a real Chromium launch
+```
+
+The pure-logic suites also run on a plain Python 3, without installing
+Playwright at all — handy for a quick check on a fresh clone:
+
+```bash
+python3 tests/e2e_match.py        # matching and filtering rules
+python3 tests/e2e_answers.py      # answer bank: matching, refusing, learning
+python3 tests/e2e_sync_merge.py   # cross-machine merge driver
 ```
 
 The tests use their own answer bank and their own browser profile; your real
@@ -169,6 +192,18 @@ tests/              end-to-end suites against local mock pages
 Automating activity on a job portal may be against its terms of service. Use
 at your own risk, keep the caps conservative (`batch_size`, `per_run_cap`,
 `daily_cap`), and read every application in the audit log.
+
+## Contributing
+
+Issues and pull requests are welcome. The most useful contributions:
+
+- **New question phrasings** for `answers.seed.json` — questions only;
+  never include your answers or anything personal in a PR.
+- **Selector fixes** when Naukri changes its markup. If you attach captured
+  HTML or screenshots, strip anything about you first.
+- **New portals** — the `sites` section of the config is built for it.
+
+By opening a pull request you confirm the diff carries no personal data.
 
 ## License
 
