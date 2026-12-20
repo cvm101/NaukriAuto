@@ -19,6 +19,8 @@ import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from refresher import util
+
 ROOT = Path(__file__).resolve().parent.parent
 BANK_PATH = ROOT / "answers.json"
 SEED_PATH = ROOT / "answers.seed.json"
@@ -198,6 +200,11 @@ class Resolution:
         if self.unknown_skill:
             return (f"asks about {self.unknown_skill!r}, which is not in your "
                     f"skills list")
+        if self.question_id:
+            return (f"matched {self.question_id} ({self.score:.2f}) but no "
+                    f"answer is recorded for it - the phrasing ships with the "
+                    f"repo, the answer is yours. Teach it with "
+                    f"{util.answers_command('learn', f'{self.question}=your answer')}")
         return "no match in the answer bank"
 
 
@@ -218,6 +225,41 @@ class Bank:
         self.path.write_text(
             json.dumps(self.data, indent=2, ensure_ascii=False), encoding="utf-8"
         )
+
+    def absorb_seed(self, seed: Path = SEED_PATH) -> dict:
+        """Merge what is new in the seed into this bank, keeping every answer.
+
+        For staying current when the repo ships new phrasings: ``git pull`` and
+        run this. Your answers, skills and fact values are never touched - only
+        material the seed has and you do not flows in, and a question you
+        already have only gains the seed's new phrasings, never its answer.
+        """
+        incoming = json.loads(seed.read_text(encoding="utf-8"))
+        added = {"facts": 0, "phrases": 0, "questions": 0}
+
+        for key, spec in incoming.get("facts", {}).items():
+            if key not in self.facts:
+                self.facts[key] = spec  # ships blank; you fill it in
+                added["facts"] += 1
+
+        known = {entry["id"]: entry for entry in self.questions}
+        seen = {phrase for entry in self.questions
+                for phrase in entry.get("match", [])}
+        for entry in incoming.get("questions", []):
+            phrases = [p for p in entry.get("match", []) if p not in seen]
+            if not phrases:
+                continue
+            local = known.get(entry["id"])
+            if local is not None:
+                local.setdefault("match", []).extend(phrases)
+                added["phrases"] += len(phrases)
+            else:
+                # Seed answers are either {fact} templates or blank - never
+                # somebody else's personal answer - so both are safe to take.
+                self.questions.append(dict(entry, match=phrases))
+                added["questions"] += 1
+            seen.update(phrases)
+        return added
 
     # -- facts ---------------------------------------------------------------
 
@@ -357,15 +399,23 @@ class Bank:
         looser phrase that happens to score the same.
         """
         best: tuple[dict, float, int] | None = None
+        waiting: tuple[dict, float, int] | None = None
         for entry in self.questions:
             for phrase in entry.get("match", []):
                 score = similarity(question, phrase)
                 if score < threshold:
                     continue
                 candidate = (entry, score, len(phrase))
-                if best is None or (score, len(phrase)) > (best[1], best[2]):
-                    best = candidate
-        return (best[0], best[1]) if best else None
+                if not entry.get("answer"):
+                    if waiting is None or (score, len(phrase)) > (waiting[1], waiting[2]):
+                        waiting = candidate
+                else:
+                    if best is None or (score, len(phrase)) > (best[1], best[2]):
+                        best = candidate
+        # A question you have answered always beats one still waiting for an
+        # answer, however exactly the waiting one matches.
+        winner = best or waiting
+        return (winner[0], winner[1]) if winner else None
 
     def resolve(self, question: str, threshold: float = THRESHOLD) -> Resolution:
         """Look a question up and build its answer, or explain why it cannot."""
@@ -388,6 +438,16 @@ class Bank:
                 return Resolution(question=question, answer=by_role,
                                   question_id=f"role:{_normalise(skill)}",
                                   score=0.9)
+            # Nothing on the skills list and not a job title - but an answer
+            # you taught for this exact phrasing still counts. Only a learned
+            # literal qualifies: letting the generic experience template win
+            # here is what once answered "years in Playwright?" with your
+            # total experience, claiming a tool you never touched.
+            found = self.match(question, threshold)
+            if found and found[0].get("answer") and found[0].get("learned"):
+                entry, score = found
+                return Resolution(question=question, answer=entry["answer"],
+                                  question_id=entry["id"], score=score)
             return Resolution(question=question, unknown_skill=skill)
 
         # A working week is arithmetic against the most you will work, so every
@@ -424,6 +484,12 @@ class Bank:
             return Resolution(question=question)
 
         entry, score = found
+        if not entry.get("answer"):
+            # A phrasing the repo ships whose answer belongs to whoever runs
+            # it: stop and ask, exactly as if the question were unknown, but
+            # with the id recorded so the reason can say how close it was.
+            return Resolution(question=question, question_id=entry["id"],
+                              score=score)
         template = entry.get("answer", "")
         needed = re.findall(r"\{(\w+)\}", template)
         missing = [key for key in needed if not self.fact(key)]

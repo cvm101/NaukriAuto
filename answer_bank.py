@@ -9,6 +9,8 @@ Windows                                  macOS / Linux
   .\answers.ps1 -Learn 'Do you know Bash?=Yes'
                                            bash answers.sh --learn "Do you know Bash?=Yes"
   .\answers.ps1 -Skill 'java=1 year'       bash answers.sh --skill "java=1 year"
+  .\answers.ps1 -AbsorbSeed                after a git pull: take new questions,
+                                           keep every answer you have given
 
 Nothing here touches a job portal. It only edits answers.json on your machine.
 """
@@ -106,7 +108,22 @@ def main() -> int:
     parser.add_argument("--forget-skill", metavar="NAME", action="append",
                         default=[],
                         help="drop a technology you should not claim, repeatable")
+    parser.add_argument("--absorb-seed", action="store_true",
+                        help="after a git pull: add new questions and phrasings "
+                             "from answers.seed.json, keeping all your answers")
     args = parser.parse_args()
+
+    if args.absorb_seed:
+        bank = Bank.load()
+        added = bank.absorb_seed()
+        bank.save()
+        print(f"\nFrom the seed: {added['questions']} new questions, "
+              f"{added['phrases']} new phrasings for questions you have, "
+              f"{added['facts']} new facts.\n"
+              "Nothing you answered, taught or filled in was changed.\n"
+              f"Run  {util.answers_command('fill')}  if any new facts need "
+              "values.\n")
+        return 0
 
     mutating = bool(args.set or args.forget_skill or args.skill
                     or args.learn or args.fill)

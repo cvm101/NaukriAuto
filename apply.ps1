@@ -22,8 +22,16 @@ param(
     [switch]$NoTeach
 )
 
-$python = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
-if (-not (Test-Path $python)) { throw "Virtual environment missing. Run install.ps1 first." }
+$windowsPython = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
+$unixPython    = Join-Path $PSScriptRoot ".venv/bin/python"
+if (Test-Path $windowsPython) {
+    $python = $windowsPython
+} elseif (Test-Path $unixPython) {
+    # pwsh on macOS/Linux: the same venv, Unix layout.
+    $python = $unixPython
+} else {
+    throw "Virtual environment missing. Run install.ps1 first."
+}
 
 $argv = @()
 if ($Limit -gt 0)  { $argv += @("--limit", $Limit) }

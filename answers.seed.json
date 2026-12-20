@@ -6,63 +6,133 @@
     "  bash answers.sh --fill          (Windows: .\\answers.ps1 -Fill)",
     "and teach skills with: bash answers.sh --skill \"java=1 year\"",
     "",
-    "facts        = the handful of values you actually decide once",
-    "skills       = how long you have used each technology, so that a question",
-    "               about one is answered per technology instead of with your",
-    "               total experience. Anything not listed stops the application.",
-    "questions    = phrasings seen in Naukri's apply chat, mapped to an answer",
-    "               built from those facts, so changing a fact updates every",
-    "               question that uses it.",
-    "home_cities  = where you actually live now, for \"are you living in X?\".",
-    "role_titles  = your own line of work, for \"experience as <title>\" questions."
+    "The questions below are ones real Naukri applications have asked.",
+    "Their phrasings ship with this repo, but the answers are yours:",
+    "learned entries ship blank on purpose, and the {fact} templates stay",
+    "blank until you fill the facts in. Anything unanswered pauses and",
+    "asks you during an application, and",
+    "  bash answers.sh --learn \"question=answer\"  records what you said.",
+    "After a git pull that adds questions, run:",
+    "  bash answers.sh --absorb-seed   (Windows: .\\answers.ps1 -AbsorbSeed)"
   ],
   "facts": {
-    "total_experience": {"value": "", "prompt": "Total experience, e.g. '4 years 2 months'"},
-    "relevant_experience": {"value": "", "prompt": "Relevant experience in your main stack, e.g. '4 years'"},
-    "current_ctc": {"value": "", "prompt": "Current CTC, e.g. '12 LPA'"},
-    "expected_ctc": {"value": "", "prompt": "Expected CTC - a range is safer, e.g. '18-22 LPA'"},
-    "notice_period": {"value": "", "prompt": "Notice period, e.g. '60 days' or 'Immediate'"},
-    "notice_flexibility": {"value": "", "prompt": "Is notice negotiable / buyout available? e.g. 'Negotiable, buyout possible'"},
-    "current_location": {"value": "", "prompt": "Current location, e.g. 'Pune'"},
-    "preferred_locations": {"value": "", "prompt": "Preferred locations, e.g. 'Pune, Bengaluru, Remote'"},
-    "willing_to_relocate": {"value": "", "prompt": "Willing to relocate? e.g. 'Yes, for the right role'"},
-    "work_mode": {"value": "", "prompt": "Office/hybrid/remote preference, e.g. 'Comfortable with hybrid'"},
-    "shift_preference": {"value": "", "prompt": "Rotational or night shifts acceptable? e.g. 'Day shift preferred'"},
-    "current_company": {"value": "", "prompt": "Current employer"},
-    "current_designation": {"value": "", "prompt": "Current job title"},
-    "highest_qualification": {"value": "", "prompt": "Highest qualification, e.g. 'B.Tech Computer Science'"},
-    "graduation_year": {"value": "", "prompt": "Year of graduation, e.g. '2025'"},
-    "college": {"value": "", "prompt": "College or university of your highest qualification"},
-    "cgpa": {"value": "", "prompt": "Graduation CGPA or percentage, e.g. '7.5/10' or '72%'"},
-    "key_skills": {"value": "", "prompt": "Key skills, comma separated"},
-    "offers_in_hand": {"value": "", "prompt": "Any offers in hand? e.g. 'No'"},
-    "reason_for_change": {"value": "", "prompt": "Reason for change, one honest sentence"},
-    "notice_status": {"value": "", "prompt": "Are you currently serving notice? e.g. 'No, currently employed'"}
+    "total_experience": {
+      "value": "",
+      "prompt": "Total experience, e.g. '4 years 2 months'"
+    },
+    "relevant_experience": {
+      "value": "",
+      "prompt": "Relevant experience in your main stack, e.g. '4 years'"
+    },
+    "current_ctc": {
+      "value": "",
+      "prompt": "Current CTC, e.g. '12 LPA'"
+    },
+    "expected_ctc": {
+      "value": "",
+      "prompt": "Expected CTC - a range is safer, e.g. '18-22 LPA'"
+    },
+    "notice_period": {
+      "value": "",
+      "prompt": "Notice period, e.g. '60 days' or 'Immediate'"
+    },
+    "notice_flexibility": {
+      "value": "",
+      "prompt": "Is notice negotiable / buyout available? e.g. 'Negotiable, buyout possible'"
+    },
+    "current_location": {
+      "value": "",
+      "prompt": "Current location, e.g. 'Pune'"
+    },
+    "preferred_locations": {
+      "value": "",
+      "prompt": "Preferred locations, e.g. 'Pune, Bengaluru, Remote'"
+    },
+    "willing_to_relocate": {
+      "value": "",
+      "prompt": "Willing to relocate? e.g. 'Yes, for the right role'"
+    },
+    "work_mode": {
+      "value": "",
+      "prompt": "Office/hybrid/remote preference, e.g. 'Comfortable with hybrid'"
+    },
+    "shift_preference": {
+      "value": "",
+      "prompt": "Rotational or night shifts acceptable? e.g. 'Day shift preferred'"
+    },
+    "current_company": {
+      "value": "",
+      "prompt": "Current employer"
+    },
+    "current_designation": {
+      "value": "",
+      "prompt": "Current job title"
+    },
+    "highest_qualification": {
+      "value": "",
+      "prompt": "Highest qualification, e.g. 'B.Tech Computer Science'"
+    },
+    "graduation_year": {
+      "value": "",
+      "prompt": "Year of graduation, e.g. '2025'"
+    },
+    "college": {
+      "value": "",
+      "prompt": "College or university of your highest qualification"
+    },
+    "cgpa": {
+      "value": "",
+      "prompt": "Graduation CGPA or percentage, e.g. '7.5/10' or '72%'"
+    },
+    "key_skills": {
+      "value": "",
+      "prompt": "Key skills, comma separated"
+    },
+    "offers_in_hand": {
+      "value": "",
+      "prompt": "Any offers in hand? e.g. 'No'"
+    },
+    "reason_for_change": {
+      "value": "",
+      "prompt": "Reason for change, one honest sentence"
+    },
+    "notice_status": {
+      "value": "",
+      "prompt": "Are you currently serving notice? e.g. 'No, currently employed'"
+    },
+    "f2f_interview": {
+      "value": "",
+      "prompt": "Can you attend in-person (f2f) interviews? yes/no"
+    },
+    "max_working_days": {
+      "value": "",
+      "prompt": "Most working days per week you accept, e.g. 5 or 6"
+    }
   },
-  "skills": {},
   "home_cities": [],
   "role_titles": [],
+  "skills": {},
   "questions": [
     {
       "id": "notice_period",
       "answer": "{notice_period}",
       "match": [
-        "notice period",
-        "what is your notice period",
         "how much notice period",
-        "official notice period"
+        "notice period",
+        "official notice period",
+        "what is your notice period"
       ]
     },
     {
       "id": "joining_time",
       "answer": "I can join in {notice_period}.",
       "match": [
-        "how soon can you join",
-        "when can you join",
-        "how early can you join",
-        "joining time",
         "earliest joining date",
-        "how many days to join"
+        "how early can you join",
+        "how many days to join",
+        "how soon can you join",
+        "joining time",
+        "when can you join"
       ]
     },
     {
@@ -71,74 +141,74 @@
       "match": [
         "are you serving notice period",
         "currently serving notice",
-        "last working day",
-        "have you resigned"
+        "have you resigned",
+        "last working day"
       ]
     },
     {
       "id": "notice_flexibility",
       "answer": "{notice_flexibility}",
       "match": [
-        "notice period negotiable",
         "buyout option",
         "can you buy out your notice",
-        "early release"
+        "early release",
+        "notice period negotiable"
       ]
     },
     {
       "id": "current_ctc",
       "answer": "{current_ctc}",
       "match": [
-        "current ctc",
-        "present ctc",
-        "current salary",
         "current annual ctc",
+        "current ctc",
+        "current fixed ctc",
+        "current salary",
         "existing ctc",
-        "current fixed ctc"
+        "present ctc"
       ]
     },
     {
       "id": "expected_ctc",
       "answer": "{expected_ctc}",
       "match": [
+        "expected annual ctc",
         "expected ctc",
         "expected salary",
         "salary expectation",
         "salary expectations",
-        "what ctc are you looking for",
-        "expected annual ctc"
+        "what ctc are you looking for"
       ]
     },
     {
       "id": "total_experience",
       "answer": "{total_experience}",
       "match": [
-        "total experience",
-        "total years of experience",
         "how many years of experience",
         "overall experience",
-        "total work experience"
+        "total experience",
+        "total work experience",
+        "total years of experience"
       ]
     },
     {
       "id": "relevant_experience",
       "answer": "{relevant_experience}",
       "match": [
-        "relevant experience",
-        "how many years of relevant experience",
         "experience in this domain",
-        "hands on experience"
+        "hands on experience",
+        "how many years of relevant experience",
+        "relevant experience"
       ]
     },
     {
       "id": "willing_to_relocate",
       "answer": "{willing_to_relocate}",
       "match": [
-        "willing to relocate",
-        "ready to relocate",
-        "open to relocation",
         "can you relocate",
-        "comfortable relocating"
+        "comfortable relocating",
+        "open to relocation",
+        "ready to relocate",
+        "willing to relocate"
       ]
     },
     {
@@ -156,31 +226,31 @@
       "id": "preferred_locations",
       "answer": "{preferred_locations}",
       "match": [
+        "location preference",
         "preferred location",
         "preferred locations",
-        "which locations are you looking for",
-        "location preference"
+        "which locations are you looking for"
       ]
     },
     {
       "id": "work_mode",
       "answer": "{work_mode}",
       "match": [
-        "work from office",
-        "comfortable with work from office",
         "5 days work from office",
+        "comfortable with work from office",
         "hybrid model",
+        "remote or hybrid",
         "willing to work onsite",
-        "remote or hybrid"
+        "work from office"
       ]
     },
     {
       "id": "shift_preference",
       "answer": "{shift_preference}",
       "match": [
-        "rotational shift",
-        "night shift",
         "comfortable with shifts",
+        "night shift",
+        "rotational shift",
         "shift timings",
         "us shift"
       ]
@@ -190,10 +260,10 @@
       "answer": "{current_company}",
       "match": [
         "current company",
-        "present company",
         "current employer",
-        "where are you working currently",
-        "current organization"
+        "current organization",
+        "present company",
+        "where are you working currently"
       ]
     },
     {
@@ -201,8 +271,8 @@
       "answer": "{current_designation}",
       "match": [
         "current designation",
-        "current role",
         "current job title",
+        "current role",
         "present designation"
       ]
     },
@@ -210,44 +280,44 @@
       "id": "highest_qualification",
       "answer": "{highest_qualification}",
       "match": [
-        "highest qualification",
         "educational qualification",
-        "your qualification",
-        "highest degree"
+        "highest degree",
+        "highest qualification",
+        "your qualification"
       ]
     },
     {
       "id": "graduation_year",
       "answer": "{graduation_year}",
       "match": [
-        "year of passing",
         "graduation year",
+        "passing year",
         "when did you graduate",
-        "passing year"
+        "year of passing"
       ]
     },
     {
       "id": "college",
       "answer": "{college}",
       "match": [
-        "which college",
         "college name",
+        "institute name",
         "name of your college",
-        "which university",
         "university name",
-        "institute name"
+        "which college",
+        "which university"
       ]
     },
     {
       "id": "cgpa",
       "answer": "{cgpa}",
       "match": [
+        "academic percentage",
+        "aggregate marks",
         "cgpa",
-        "your cgpa",
         "graduation percentage",
         "percentage in graduation",
-        "aggregate marks",
-        "academic percentage"
+        "your cgpa"
       ]
     },
     {
@@ -255,19 +325,19 @@
       "answer": "{key_skills}",
       "match": [
         "key skills",
-        "your primary skills",
+        "technical skills",
         "which technologies do you know",
-        "technical skills"
+        "your primary skills"
       ]
     },
     {
       "id": "offers_in_hand",
       "answer": "{offers_in_hand}",
       "match": [
-        "offers in hand",
         "any other offers",
         "do you have any offer",
-        "holding any offer"
+        "holding any offer",
+        "offers in hand"
       ]
     },
     {
@@ -279,6 +349,1295 @@
         "why are you looking for a change",
         "why do you want to switch"
       ]
+    },
+    {
+      "id": "are_you_available_for_f2f_in_person_interview",
+      "answer": "",
+      "match": [
+        "are you available for f2f in person interview"
+      ],
+      "learned": true
+    },
+    {
+      "id": "important_note_this_role_requires_working_from_o",
+      "answer": "",
+      "match": [
+        "important note this role requires working from office all 5 days of the week. are you comfortable with this"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_any_experience_in_bash_scripting",
+      "answer": "",
+      "match": [
+        "do you have any experience in bash scripting"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_sip_experience",
+      "answer": "",
+      "match": [
+        "do you have sip experience"
+      ],
+      "learned": true
+    },
+    {
+      "id": "rate_yourself_in_dsa_out_of_10",
+      "answer": "",
+      "match": [
+        "rate yourself in dsa out of 10"
+      ],
+      "learned": true
+    },
+    {
+      "id": "we_are_looking_to_close_this_position_immediatel",
+      "answer": "",
+      "match": [
+        "we are looking to close this position immediately. apply only if you are available to join immediately."
+      ],
+      "learned": true
+    },
+    {
+      "id": "we_are_hiring_for_mumbai_and_bangalore_location",
+      "answer": "",
+      "match": [
+        "we are hiring for mumbai and bangalore location both so which location you are open for"
+      ],
+      "learned": true
+    },
+    {
+      "id": "the_maximum_hike_for_this_position_is_capped_at",
+      "answer": "",
+      "match": [
+        "the maximum hike for this position is capped at 20 to 25 of your current ctc. please apply only if this aligns with your expectations"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_python_frameworks_have_you_worked_with",
+      "answer": "",
+      "match": [
+        "which python frameworks have you worked with"
+      ],
+      "learned": true
+    },
+    {
+      "id": "q5_have_you_scraped_linkedin_facebook_instagram",
+      "answer": "",
+      "match": [
+        "q5. have you scraped linkedin facebook instagram or a similar logged in platforms at volume"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_select_the_city_you_are_currently_residin",
+      "answer": "",
+      "match": [
+        "please select the city you are currently residing or willing to relocate to"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_given_interview_in_adani_in_last_6_mont",
+      "answer": "",
+      "match": [
+        "have you given interview in adani in last 6 months"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_experience_with_docker_and_ci_cd_too",
+      "answer": "",
+      "match": [
+        "do you have experience with docker and ci cd tools such as azure devops jenkins github actions or gitlab ci"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_does_virtual_function_dispatch_work_internal",
+      "answer": "",
+      "match": [
+        "how does virtual function dispatch work internally"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_ever_had_accounts_restricted_or_banned",
+      "answer": "",
+      "match": [
+        "have you ever had accounts restricted or banned while scraping and had to work around it"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_having_any_relative_already_working_in_a",
+      "answer": "",
+      "match": [
+        "are you having any relative already working in adani"
+      ],
+      "learned": true
+    },
+    {
+      "id": "this_is_a_fully_remote_role_working_in_uk_time_5",
+      "answer": "",
+      "match": [
+        "this is a fully remote role working in uk time 5.5 days p w mon fri 9am 6pm bst sat 9am 1 30pm bst."
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_an_ex_infosys_employee_if_yes_please_pro",
+      "answer": "",
+      "match": [
+        "are you an ex infosys employee if yes please provide your infosys employee id if no mention na"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_ex_infosys_employee_if_yes_mention_your",
+      "answer": "",
+      "match": [
+        "are you ex infosys employee if yes mention your infosys employee id if not write na"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_does_memory_allocation_work_in_c_explain_sta",
+      "answer": "",
+      "match": [
+        "how does memory allocation work in c++ explain stack heap static and global memory."
+      ],
+      "learned": true
+    },
+    {
+      "id": "why_is_dynamic_memory_allocation_often_restricte",
+      "answer": "",
+      "match": [
+        "why is dynamic memory allocation often restricted in safety critical embedded applications"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_ready_to_work_in_mumbai_location",
+      "answer": "",
+      "match": [
+        "are you ready to work in mumbai location"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_memory_fragmentation_and_how_can_it_affe",
+      "answer": "",
+      "match": [
+        "what is memory fragmentation and how can it affect a long running embedded system"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_hands_on_experience_with_dbt_data_bu",
+      "answer": "",
+      "match": [
+        "do you have hands on experience with dbt data build tool"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_ready_for_direct_contract_with_barodasun",
+      "answer": "",
+      "match": [
+        "are you ready for direct contract with barodasun technologies for 3 years extendable to 5 years"
+      ],
+      "learned": true
+    },
+    {
+      "id": "explain_template_specialization_and_partial_spec",
+      "answer": "",
+      "match": [
+        "explain template specialization and partial specialization with an embedded use case."
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_interested_working_with_infosys",
+      "answer": "",
+      "match": [
+        "are you interested working with infosys"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_scored_60_and_above_in_your_academics",
+      "answer": "",
+      "match": [
+        "have you scored 60 and above in your academics"
+      ],
+      "learned": true
+    },
+    {
+      "id": "explain_the_difference_between_copy_constructor",
+      "answer": "",
+      "match": [
+        "explain the difference between copy constructor and move constructor"
+      ],
+      "learned": true
+    },
+    {
+      "id": "willing_to_work_in_any_infosys_location_in_hybri",
+      "answer": "",
+      "match": [
+        "willing to work in any infosys location in hybrid mode"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_comfortable_working_2pm_to_11pm_ist_hour",
+      "answer": "",
+      "match": [
+        "are you comfortable working 2pm to 11pm ist hours"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_notice_period",
+      "answer": "",
+      "match": [
+        "what is your notice period"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_interested_for_digital_harbour_bangalore",
+      "answer": "",
+      "match": [
+        "are you interested for digital harbour bangalore"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_currently_working",
+      "answer": "",
+      "match": [
+        "are you currently working"
+      ],
+      "learned": true
+    },
+    {
+      "id": "did_u_work_with_infosys_previously",
+      "answer": "",
+      "match": [
+        "did u work with infosys previously"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_developed_or_integrated_rest_apis",
+      "answer": "",
+      "match": [
+        "have you developed or integrated rest apis"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_willing_to_relocate_our_office_locations",
+      "answer": "",
+      "match": [
+        "are you willing to relocate our office locations are in bangalore mumbai delhi ncr pune hyderabad"
+      ],
+      "learned": true
+    },
+    {
+      "id": "if_worked_share_your_ex_infy_id",
+      "answer": "",
+      "match": [
+        "if worked share your ex infy id"
+      ],
+      "learned": true
+    },
+    {
+      "id": "salutation",
+      "answer": "",
+      "match": [
+        "salutation"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_strong_hands_on_experience_in_node_j",
+      "answer": "",
+      "match": [
+        "do you have strong hands on experience in node.js react next.js and mysql"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_open_for_work_from_office_5days_week",
+      "answer": "",
+      "match": [
+        "are you open for work from office 5days week"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_experience_do_you_have_with_claude_code_ope",
+      "answer": "",
+      "match": [
+        "what experience do you have with claude code openai codex github copilot cursor or similar ai coding tools"
+      ],
+      "learned": true
+    },
+    {
+      "id": "date_of_birth",
+      "answer": "",
+      "match": [
+        "date of birth"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_much_exp_do_you_have_in_typescript",
+      "answer": "",
+      "match": [
+        "how much exp. do you have in typescript"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_share_1_2_examples_of_ai_projects_product",
+      "answer": "",
+      "match": [
+        "please share 1 2 examples of ai projects products you have independently worked on."
+      ],
+      "learned": true
+    },
+    {
+      "id": "last_name",
+      "answer": "",
+      "match": [
+        "last name"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_experience_with_api_integration_pro",
+      "answer": "",
+      "match": [
+        "what is your experience with api integration prompt engineering and ai workflows"
+      ],
+      "learned": true
+    },
+    {
+      "id": "when_is_your_last_working_day",
+      "answer": "",
+      "match": [
+        "when is your last working day"
+      ],
+      "learned": true
+    },
+    {
+      "id": "would_you_be_open_to_considering_this_freelance",
+      "answer": "",
+      "match": [
+        "would you be open to considering this freelance remote project"
+      ],
+      "learned": true
+    },
+    {
+      "id": "the_project_requires_an_immediate_start_would_yo",
+      "answer": "",
+      "match": [
+        "the project requires an immediate start. would you be comfortable joining at the earliest"
+      ],
+      "learned": true
+    },
+    {
+      "id": "linkedin_profile",
+      "answer": "",
+      "match": [
+        "linkedin profile"
+      ],
+      "learned": true
+    },
+    {
+      "id": "github",
+      "answer": "",
+      "match": [
+        "github"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_share_your_linkedin_and_github_urls",
+      "answer": "",
+      "match": [
+        "please share your linkedin and github urls"
+      ],
+      "learned": true
+    },
+    {
+      "id": "linkedin_and_github",
+      "answer": "",
+      "match": [
+        "linkedin and github"
+      ],
+      "learned": true
+    },
+    {
+      "id": "postal_code",
+      "answer": "",
+      "match": [
+        "postal code"
+      ],
+      "learned": true
+    },
+    {
+      "id": "website",
+      "answer": "",
+      "match": [
+        "website"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_open_for_both_development_and_support_ac",
+      "answer": "",
+      "match": [
+        "are you open for both development and support activities"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_previously_worked_with_ptc",
+      "answer": "",
+      "match": [
+        "have you previously worked with ptc"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_willing_to_relocate_to_bengaluru",
+      "answer": "",
+      "match": [
+        "are you willing to relocate to bengaluru"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_an_immediate_joiner",
+      "answer": "",
+      "match": [
+        "are you an immediate joiner"
+      ],
+      "learned": true
+    },
+    {
+      "id": "would_you_be_comfortable_working_from_the_office",
+      "answer": "",
+      "match": [
+        "would you be comfortable working from the office five days a week"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_legally_permitted_to_work_in_the_country",
+      "answer": "",
+      "match": [
+        "are you legally permitted to work in the country where t"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_willing_to_relocate_to_bengaluru_choices",
+      "answer": "",
+      "match": [
+        "are you willing to relocate to bengaluru choices bang"
+      ],
+      "learned": true
+    },
+    {
+      "id": "will_you_now_or_in_the_future_require_the_sponso",
+      "answer": "",
+      "match": [
+        "will you now or in the future require the sponsorship for the employment"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_ok_for_f2f_interview_on_26th_sep_on_satu",
+      "answer": "",
+      "match": [
+        "are you ok for f2f interview on 26th sep on saturday",
+        "are you ok for f2f interview on 26th sep on saturday ch"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_filled_the_application_form_mandatory_s",
+      "answer": "",
+      "match": [
+        "have you filled the application form mandatory step ht"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_mention_if_you_have_any_offer",
+      "answer": "",
+      "match": [
+        "please mention if you have any offer"
+      ],
+      "learned": true
+    },
+    {
+      "id": "to_proceed_further_steps_please_fill_out_the_bel",
+      "answer": "",
+      "match": [
+        "to proceed further steps please fill out the below form"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_built_or_assisted_in_building_a_voicebo",
+      "answer": "",
+      "match": [
+        "have you built or assisted in building a voicebot"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_the_name_of_your_current_organisation",
+      "answer": "",
+      "match": [
+        "what is the name of your current organisation"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_from_service_based_company_or_product_ba",
+      "answer": "",
+      "match": [
+        "are you from service based company or product based company"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_worked_with_microsoft_azure_services_an",
+      "answer": "",
+      "match": [
+        "have you worked with microsoft azure services and integrate them into code"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_currently_associated_with_product_compan",
+      "answer": "",
+      "match": [
+        "are you currently associated with product company or service based company"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_primary_coding_language",
+      "answer": "",
+      "match": [
+        "what is your primary coding language"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_desired_start_date",
+      "answer": "",
+      "match": [
+        "what is your desired start date"
+      ],
+      "learned": true
+    },
+    {
+      "id": "awareness_of_ai_product_features_on_llm_integrat",
+      "answer": "",
+      "match": [
+        "awareness of ai product features on llm integrations"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_comfortable_with_5_30_pm_2_30_am_timings",
+      "answer": "",
+      "match": [
+        "are you comfortable with 5 30 pm 2 30 am timings"
+      ],
+      "learned": true
+    },
+    {
+      "id": "can_you_share_your_leetcode_profile",
+      "answer": "",
+      "match": [
+        "can you share your leetcode profile"
+      ],
+      "learned": true
+    },
+    {
+      "id": "we_are_committed_to_thriving_together_are_you_ab",
+      "answer": "",
+      "match": [
+        "we are committed to thriving together are you able to work in the office at least thrice a week"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_mention_your_lwd_if_not_serving_mention_n",
+      "answer": "",
+      "match": [
+        "please mention your lwd if not serving mention not serving"
+      ],
+      "learned": true
+    },
+    {
+      "id": "rate_yourself_from_1_10_in_data_structures_and_a",
+      "answer": "",
+      "match": [
+        "rate yourself from 1 10 in data structures and algorithms"
+      ],
+      "learned": true
+    },
+    {
+      "id": "highest_level_of_education_obtained",
+      "answer": "",
+      "match": [
+        "highest level of education obtained"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_ok_with_c2h_role",
+      "answer": "",
+      "match": [
+        "are you ok with c2h role"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_available_for_f2f",
+      "answer": "",
+      "match": [
+        "are you available for f2f"
+      ],
+      "learned": true
+    },
+    {
+      "id": "thank_you_for_your_responses",
+      "answer": "",
+      "match": [
+        "thank you for your responses."
+      ],
+      "learned": true
+    },
+    {
+      "id": "in_the_last_90_days_on_how_many_working_days_did",
+      "answer": "",
+      "match": [
+        "in the last 90 days on how many working days did you personally write production code"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_comfortable_working_in_u_s_business_hour",
+      "answer": "",
+      "match": [
+        "are you comfortable working in u.s. business hours et yes no"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_ever_been_employed_with_wipro_or_its_su",
+      "answer": "",
+      "match": [
+        "have you ever been employed with wipro or its subsidiaries"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_built_and_shipped_an_llm_or_agent_featu",
+      "answer": "",
+      "match": [
+        "have you built and shipped an llm or agent feature into production"
+      ],
+      "learned": true
+    },
+    {
+      "id": "pincode",
+      "answer": "",
+      "match": [
+        "pincode"
+      ],
+      "learned": true
+    },
+    {
+      "id": "exp_working_with_python_frameworks_python_librar",
+      "answer": "",
+      "match": [
+        "exp working with python frameworks python libraries"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_legally_authorized_to_work_in_the_countr",
+      "answer": "",
+      "match": [
+        "are you legally authorized to work in the country region"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_open_to_working_in_shifts",
+      "answer": "",
+      "match": [
+        "are you open to working in shifts"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_area_have_you_most_experience_in",
+      "answer": "",
+      "match": [
+        "what area have you most experience in"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_hands_on_experience_with_microsoft_a",
+      "answer": "",
+      "match": [
+        "do you have hands on experience with microsoft azure and"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_desired_start_date_no_input_found",
+      "answer": "",
+      "match": [
+        "what is your desired start date no input found"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_comfortable_with_contractual_role_6_mont",
+      "answer": "",
+      "match": [
+        "are you comfortable with contractual role 6 months 1 year"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_ok_with_working_hours_6_30_pm_to_3_30_am",
+      "answer": "",
+      "match": [
+        "are you ok with working hours 6 30 pm to 3 30 am"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_review_other_engineers_code_as_part_of_yo",
+      "answer": "",
+      "match": [
+        "do you review other engineers code as part of your regular work"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_active_on_any_coding_platform_like_leetc",
+      "answer": "",
+      "match": [
+        "are you active on any coding platform like leetcode"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_current_employment_status",
+      "answer": "",
+      "match": [
+        "what is your current employment status"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_provide_your_linkedin",
+      "answer": "",
+      "match": [
+        "please provide your linkedin"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_available_to_take_an_dsa_interview_round",
+      "answer": "",
+      "match": [
+        "are you available to take an dsa interview round this friday 16th oct"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_provide_your_number_and_email_id",
+      "answer": "",
+      "match": [
+        "please provide your number and email id"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_preferred_working_location",
+      "answer": "",
+      "match": [
+        "what is your preferred working location"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_availability_to_join",
+      "answer": "",
+      "match": [
+        "what is your availability to join"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_previously_applied_or_interviewd_by_inf",
+      "answer": "",
+      "match": [
+        "have you previously applied or interviewd by infosys"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_open_to_a_hybrid_role_working_onsite_for",
+      "answer": "",
+      "match": [
+        "are you open to a hybrid role working onsite for 3 days in a nearby coworking shared client office space"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_many_years_of_experience_do_you_have_in_shel",
+      "answer": "",
+      "match": [
+        "how many years of experience do you have in shell bash scripting"
+      ],
+      "learned": true
+    },
+    {
+      "id": "yes",
+      "answer": "",
+      "match": [
+        "yes"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_many_years_of_hands_on_experience_do_you_hav",
+      "answer": "",
+      "match": [
+        "how many years of hands on experience do you have with react.js"
+      ],
+      "learned": true
+    },
+    {
+      "id": "the_work_timing_is_5_30_pm_to_2_30_am_ist_kindly",
+      "answer": "",
+      "match": [
+        "the work timing is 5 30 pm to 2 30 am ist. kindly mention if you are comfortable."
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_are_the_frameworks_and_microservices_you_ha",
+      "answer": "",
+      "match": [
+        "what are the frameworks and microservices you had worked on"
+      ],
+      "learned": true
+    },
+    {
+      "id": "this_position_will_require_working_and_supportin",
+      "answer": "",
+      "match": [
+        "this position will require working and supporting us hours eastern standard time . are you ok with that"
+      ],
+      "learned": true
+    },
+    {
+      "id": "willing_to_work_from_office_in_bangalore",
+      "answer": "",
+      "match": [
+        "willing to work from office in bangalore"
+      ],
+      "learned": true
+    },
+    {
+      "id": "previously_employed_by_cognizant",
+      "answer": "",
+      "match": [
+        "previously employed by cognizant"
+      ],
+      "learned": true
+    },
+    {
+      "id": "willing_to_be_employed_on_a_contractual_basis_fo",
+      "answer": "",
+      "match": [
+        "willing to be employed on a contractual basis for a month"
+      ],
+      "learned": true
+    },
+    {
+      "id": "comfortable_to_work_from_office_in_bengaluru",
+      "answer": "",
+      "match": [
+        "comfortable to work from office in bengaluru"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_implemented_an_ai_powered_workflow_to_a",
+      "answer": "",
+      "match": [
+        "have you implemented an ai powered workflow to automate any stage of the software development lifecycle sdlc"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_integrated_an_llm_or_ai_agent_into_an_a",
+      "answer": "",
+      "match": [
+        "have you integrated an llm or ai agent into an application or engineering workflow beyond basic code generation"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_experience_in_treble_any_hidl_hal_hi",
+      "answer": "",
+      "match": [
+        "do you have experience in treble any hidl hal hidl vhal vehicle hal"
+      ],
+      "learned": true
+    },
+    {
+      "id": "have_you_deployed_or_maintained_an_ai_powered_ap",
+      "answer": "",
+      "match": [
+        "have you deployed or maintained an ai powered application or workflow in a production environment"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_many_years_of_professional_experience_do_you",
+      "answer": "",
+      "match": [
+        "how many years of professional experience do you have in full stack software development"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_sdlc_activities_have_you_automated_using_a",
+      "answer": "",
+      "match": [
+        "which sdlc activities have you automated using ai select all that apply."
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_of_the_following_go_backend_technologies_h",
+      "answer": "",
+      "match": [
+        "which of the following go backend technologies have you worked with hands on"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_much_hands_on_experience_do_you_have_with_go",
+      "answer": "",
+      "match": [
+        "how much hands on experience do you have with go concurrency goroutines and channels microservices and kafka"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_currently_employed_with_government_or_go",
+      "answer": "",
+      "match": [
+        "are you currently employed with government or government agency in any capacity or were employed in the last 12 months"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_ai_development_tools_or_agent_frameworks_h",
+      "answer": "",
+      "match": [
+        "which ai development tools or agent frameworks have you used hands on"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_of_the_following_databases_have_you_worked",
+      "answer": "",
+      "match": [
+        "which of the following databases have you worked with professionally"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_of_these_locations_are_you_willing_to_relo",
+      "answer": "",
+      "match": [
+        "which of these locations are you willing to relocate to"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_working_knowledge_of_java_in_additio",
+      "answer": "",
+      "match": [
+        "do you have working knowledge of java in addition to go"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_of_the_following_technologies_have_you_use",
+      "answer": "",
+      "match": [
+        "which of the following technologies have you used professionally"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_okay_with_c2h_role_contract_to_hire",
+      "answer": "",
+      "match": [
+        "are you okay with c2h role contract to hire"
+      ],
+      "learned": true
+    },
+    {
+      "id": "what_is_your_experience_with_android_architectur",
+      "answer": "",
+      "match": [
+        "what is your experience with android architecture"
+      ],
+      "learned": true
+    },
+    {
+      "id": "if_offered_a_position_at_bold_what_date_would_y",
+      "answer": "",
+      "match": [
+        ". if offered a position at bold what date would you be able to begin"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_frontend_framework_have_you_worked_on_hand",
+      "answer": "",
+      "match": [
+        "which frontend framework have you worked on hands on angular or react how many years"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_platforms_have_you_worked_on",
+      "answer": "",
+      "match": [
+        "which platforms have you worked on"
+      ],
+      "learned": true
+    },
+    {
+      "id": "exp_in_angular_springboot_microservices_javascri",
+      "answer": "",
+      "match": [
+        "exp in angular springboot microservices javascript or typescript must to answer all in years"
+      ],
+      "learned": true
+    },
+    {
+      "id": "ex_employee_of_7_eleven",
+      "answer": "",
+      "match": [
+        "ex employee of 7 eleven"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_experience_designing_and_developing",
+      "answer": "",
+      "match": [
+        "do you have experience designing and developing java applications rest apis and backend services using spring boot"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_a_bachelor_s_degree_in_computer_scie",
+      "answer": "",
+      "match": [
+        "do you have a bachelor s degree in computer science or a related field"
+      ],
+      "learned": true
+    },
+    {
+      "id": "privacy_policy_7_eleven_global_solution_center",
+      "answer": "",
+      "match": [
+        "privacy policy 7 eleven global solution center"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_experience_with_git_maven_gradle_jun",
+      "answer": "",
+      "match": [
+        "do you have experience with git maven gradle junit agile development or ci cd processes"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_able_to_start_within_30_days_or_immediat",
+      "answer": "",
+      "match": [
+        "are you able to start within 30 days or immediately"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_comfortable_working_on_a_third_party_pay",
+      "answer": "",
+      "match": [
+        "are you comfortable working on a third party payroll or under a cth c2h employment model"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_have_experience_with_cloud_deployment_oci",
+      "answer": "",
+      "match": [
+        "do you have experience with cloud deployment oci microservices messaging systems docker or kubernetes"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_you_use_ai_assisted_and_agentic_development_t",
+      "answer": "",
+      "match": [
+        "do you use ai assisted and agentic development tools coding assistants llm apis as part of your daily workflow"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_location_is_the_candidate_willing_to_work",
+      "answer": "",
+      "match": [
+        "which location is the candidate willing to work from"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_comfortable_completing_an_ai_based_techn",
+      "answer": "",
+      "match": [
+        "are you comfortable completing an ai based technical assessment within 24 hours of receiving the test link"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_server_side_languages_are_you_proficient_i",
+      "answer": "",
+      "match": [
+        "which server side languages are you proficient in"
+      ],
+      "learned": true
+    },
+    {
+      "id": "which_of_the_following_best_describes_your_profe",
+      "answer": "",
+      "match": [
+        "which of the following best describes your professional background"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_mentioned_your_10th_12th_btech_mca_mtech",
+      "answer": "",
+      "match": [
+        "please mentioned your 10th 12th btech mca mtech"
+      ],
+      "learned": true
+    },
+    {
+      "id": "are_you_available_for_face_to_face_on_26_11_2026",
+      "answer": "",
+      "match": [
+        "are you available for face to face on 26 11 2026"
+      ],
+      "learned": true
+    },
+    {
+      "id": "please_upload_your_resume",
+      "answer": "",
+      "match": [
+        "please upload your resume."
+      ],
+      "learned": true
+    },
+    {
+      "id": "rate_your_self_for_the_skill_design_patterns",
+      "answer": "",
+      "match": [
+        "rate your self for the skill design patterns"
+      ],
+      "learned": true
+    },
+    {
+      "id": "do_self_rating_for_skill_architectural_design",
+      "answer": "",
+      "match": [
+        "do self rating for skill architectural design"
+      ],
+      "learned": true
+    },
+    {
+      "id": "currently_residing_or_willing_to_relcoate_to_ban",
+      "answer": "",
+      "match": [
+        "currently residing or willing to relcoate to bangalore"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_many_years_of_experience_do_you_have_in_java",
+      "answer": "",
+      "match": [
+        "how many years of experience do you have in javascript"
+      ],
+      "learned": true
+    },
+    {
+      "id": "how_much_of_your_testing_is_automated_today",
+      "answer": "",
+      "match": [
+        "how much of your testing is automated today"
+      ],
+      "learned": true
+    },
+    {
+      "id": "is_your_current_role_backend_heavy",
+      "answer": "",
+      "match": [
+        "is your current role backend heavy"
+      ],
+      "learned": true
+    },
+    {
+      "id": "experince_in_sql_mysql",
+      "answer": "",
+      "match": [
+        "experince in sql mysql"
+      ],
+      "learned": true
     }
   ]
 }

@@ -8,6 +8,8 @@
       .\answers.ps1 -Learn 'Do you know Bash?=Basic working knowledge'
       .\answers.ps1 -Skill 'react=1 year 2 months', 'kafka=No experience'
       .\answers.ps1 -ForgetSkill 'react'
+      .\answers.ps1 -AbsorbSeed        after a git pull: take new questions,
+                                       keep every answer you have given
 #>
 param(
     [switch]$Fill,
@@ -15,13 +17,23 @@ param(
     [string[]]$Skill,
     [string[]]$ForgetSkill,
     [string[]]$Set,
-    [string]$Ask
+    [string]$Ask,
+    [switch]$AbsorbSeed
 )
 
-$python = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
-if (-not (Test-Path $python)) { throw "Virtual environment missing. Run install.ps1 first." }
+$windowsPython = Join-Path $PSScriptRoot ".venv\Scripts\python.exe"
+$unixPython    = Join-Path $PSScriptRoot ".venv/bin/python"
+if (Test-Path $windowsPython) {
+    $python = $windowsPython
+} elseif (Test-Path $unixPython) {
+    # pwsh on macOS/Linux: the same venv, Unix layout.
+    $python = $unixPython
+} else {
+    throw "Virtual environment missing. Run install.ps1 first."
+}
 
 $argv = @()
+if ($AbsorbSeed) { $argv += "--absorb-seed" }
 if ($Fill) { $argv += "--fill" }
 foreach ($pair in $Set) { $argv += @("--set", $pair) }
 foreach ($pair in $Learn) { $argv += @("--learn", $pair) }

@@ -36,6 +36,12 @@ Everything personal stays on your machine and is git-ignored:
 The repo ships `config.example.json` and `answers.seed.json` templates. On
 first run they are copied to the real (ignored) files, which you then fill in.
 
+A note on the seed: it carries **questions, not answers**. The 180+ questions
+in it are ones real applications have actually asked, with their phrasings —
+but every learned answer ships blank, and the `{fact}` templates stay empty
+until you fill the facts in. Anything you have not answered yet pauses and
+asks you, exactly like an unknown question.
+
 ## Quick start (macOS / Linux)
 
 ```bash
@@ -68,7 +74,27 @@ bash answers.sh --learn "Are you willing to relocate?=Yes"
 bash answers.sh --skill "spring boot=3 years"
 bash answers.sh --forget-skill kotlin
 bash answers.sh --ask "What is your expected CTC?"   # test what it would answer
+bash answers.sh --absorb-seed                # after a git pull: take new
+                                             # questions, keep every answer
 ```
+
+### Staying updated (no conflicts, ever)
+
+The question bank ships with the repo; your answers live in the git-ignored
+`answers.json`. That split is what makes updates safe: when this repo adds
+new questions and you `git pull`, git never touches your answers because it
+does not know about the file.
+
+After a pull, fold in what is new:
+
+```bash
+bash answers.sh --absorb-seed   # (Windows: .\answers.ps1 -AbsorbSeed)
+```
+
+It adds only what the seed has and you do not — new questions, new phrasings
+for questions you already have, new facts (blank, ready for `--fill`). Every
+answer you gave, skill you listed and fact you filled in is left untouched,
+so there is nothing to conflict.
 
 ### Scheduling
 
