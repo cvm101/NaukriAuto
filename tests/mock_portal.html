@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  Stand-in for a portal profile page. Deliberately mirrors the markup that the
+  Naukri selectors in config.json target (#lazyResumeHead, span.edit,
+  #resumeHeadlineTxt, a submit button labelled Save), so the end-to-end test
+  exercises the real selector list rather than a convenient fake.
+
+  The value is kept in localStorage so it survives the reload that the verify
+  step performs, the same way a real saved profile would.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mock Portal - Profile</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 40px; max-width: 720px; }
+    #lazyResumeHead { border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+    .title { font-weight: 600; }
+    .edit { color: #06c; cursor: pointer; margin-left: 12px; }
+    .card-desc { color: #333; }
+    textarea { width: 100%; height: 70px; }
+  </style>
+</head>
+<body>
+  <h1>Mock Portal</h1>
+
+  <section id="lazyResumeHead">
+    <span class="title">Resume headline</span>
+    <span class="edit" id="editBtn">edit</span>
+    <p class="card-desc" id="display"></p>
+
+    <form id="editForm" style="display:none">
+      <textarea id="resumeHeadlineTxt" name="resumeHeadline"></textarea>
+      <button type="submit" class="btn-dark-ot">Save</button>
+    </form>
+  </section>
+
+  <script>
+    const KEY = "mock-headline";
+    const DEFAULT_TEXT = "Java Backend Engineer | Spring Boot, Microservices, Oracle";
+
+    const display = document.getElementById("display");
+    const form = document.getElementById("editForm");
+    const field = document.getElementById("resumeHeadlineTxt");
+
+    const current = () => localStorage.getItem(KEY) ?? DEFAULT_TEXT;
+    const render = () => { display.textContent = current(); };
+
+    render();
+
+    document.getElementById("editBtn").addEventListener("click", () => {
+      field.value = current();
+      form.style.display = "block";
+      field.focus();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      localStorage.setItem(KEY, field.value);
+      form.style.display = "none";
+      render();
+    });
+  </script>
+</body>
+</html>

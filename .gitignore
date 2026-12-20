@@ -1,0 +1,24 @@
+# Personal, per-machine state. Committing any of this would publish your
+# answers, your job-pick filters or your apply history.
+config.json
+answers.json
+state.json
+.signed-in
+logs/
+run*.log
+panel_markup.txt
+
+# Resumes carry your phone number and email.
+*.pdf
+*.docx
+
+# Virtualenv, the Playwright browser download, and the signed-in profile.
+.venv/
+browsers/
+browser-profile/
+tests/.browser-profile-test/
+
+# Noise.
+__pycache__/
+*.pyc
+.DS_Store

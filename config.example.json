@@ -1,0 +1,183 @@
+{
+  "browser": {
+    "profile_dir": "browser-profile",
+    "timeout_ms": 30000,
+    "jitter_minutes": 15
+  },
+  "sync": {
+    "enabled": false,
+    "_doc": "Leave false for a local-only setup: nothing is fetched or pushed, git pull never conflicts with your answers, and learned answers stay on this machine. Set true only if this repo lives in YOUR OWN private remote and you want the answer bank to follow you between your own machines."
+  },
+  "sites": {
+    "naukri": {
+      "enabled": true,
+      "label": "Naukri",
+      "login_url": "https://www.naukri.com/nlogin/login",
+      "profile_url": "https://www.naukri.com/mnjuser/profile",
+      "logged_out_url_markers": ["login", "nlogin"],
+      "visit_only": false,
+      "selectors": {
+        "display_text": [
+          "#lazyResumeHead .widgetCont .prefill div",
+          "#lazyResumeHead .prefill",
+          "#lazyResumeHead .card-desc",
+          "#lazyResumeHead p",
+          "[class*='resumeHeadline'] p",
+          "section:has(span:text-is('Resume headline')) p"
+        ],
+        "edit_button": [
+          "#lazyResumeHead span.edit",
+          "#lazyResumeHead em.icon.edit",
+          "section:has(span:text-is('Resume headline')) span.edit",
+          "span[title='Edit Resume Headline']",
+          "[class*='resumeHeadline'] span.edit"
+        ],
+        "text_field": [
+          "#resumeHeadlineTxt",
+          "textarea[name='resumeHeadline']",
+          "form:visible textarea"
+        ],
+        "save_button": [
+          "form:visible button[type='submit']:has-text('Save')",
+          "button.btn-dark-ot:has-text('Save')",
+          "button:visible:has-text('Save')"
+        ],
+        "success_marker": [
+          ".toast-success",
+          "[class*='success']:visible"
+        ]
+      },
+      "jobs": {
+        "list_url": "https://www.naukri.com/mnjuser/recommendedjobs",
+        "card": "article.jobTuple[data-job-id], article[data-job-id], [class*='jobTuple'][data-job-id]",
+        "id_attribute": "data-job-id",
+        "scrolls": 12,
+        "tabs": {
+          "item": ".tabs-container .tab-wrapper, .tab-list .tab-wrapper",
+          "label": ".tab-list-item",
+          "active_class": "tab-list-active",
+          "include": []
+        },
+        "fields": {
+          "title": ["p.title", ".title", "a.title"],
+          "company": [".companyInfo .subTitle", ".comp-name", ".companyInfo a"],
+          "experience": ["li.experience span", ".expwdth", "[class*='exp'] span"],
+          "salary": ["li.salary span", ".sal", "[class*='sal'] span"],
+          "location": ["li.location span", ".locWdth", "[class*='loc'] span"],
+          "posted": [".jobTupleFooter .type span", ".job-post-day", "[class*='Footer'] .type"],
+          "description": [".job-description span", ".job-desc", "[class*='job-description']"]
+        }
+      },
+      "apply": {
+        "eligible_marker": ".tuple-check-box i[class*='checkbox'], .tuple-check-box input, .tuple-check-box [class*='check']",
+        "checkbox": ".tuple-check-box",
+        "apply_button": "button.multi-apply-button, button[class*='multi-apply']",
+        "batch_cap": 5,
+        "batch_size": 1,
+        "per_tab_cap": 0,
+        "per_run_cap": 10,
+        "daily_cap": 100,
+        "match": {
+          "title_keywords": [
+            "developer", "engineer", "sde", "sde 1", "sde i",
+            "software", "programmer", "full stack", "fullstack",
+            "backend", "back end", "frontend", "front end",
+            "java", "spring", "react", "javascript", "node",
+            "web developer", "application developer", "python"
+          ],
+          "title_excludes": [
+            "ai", "a.i", "artificial intelligence", "ml", "machine learning",
+            "genai", "gen ai", "generative", "agentic", "llm", "nlp",
+            "deep learning", "computer vision", "data scientist",
+            "data science", "prompt",
+            "dot net", "dotnet", ".net", "c#", "salesforce", "sap", "abap",
+            "php", "mainframe", "cobol", "sharepoint", "powerbi", "power bi",
+            " servicenow", "servicenow",
+            "data engineer", "data engineering", "snowflake", "pyspark",
+            "spark engineer", "databricks", "hadoop", "kafka engineer",
+            "embedded", "c++ engineer", "c++ developer", "embedded c",
+            "rtos", "firmware", "fpga",
+            "network engineer", "network security", "tac engineer",
+            "noc engineer", "devops engineer", "cloud engineer",
+            "sre engineer", "site reliability",
+            "audio engineer", "robotic engineer", "field engineer"
+          ],
+          "allow_unspecified_title": false,
+          "years_experience": 1.0,
+          "experience_slack_years": 1.0,
+          "allow_unspecified_experience": true,
+          "allow_unspecified_location": true,
+          "any_location": true,
+          "locations": [
+            "bengaluru", "bangalore", "hyderabad", "pune", "chennai",
+            "mumbai", "navi mumbai", "thane", "kolkata", "ahmedabad",
+            "delhi", "new delhi", "noida", "ghaziabad", "faridabad",
+            "greater noida", "gurugram", "gurgaon",
+            "remote", "work from home", "anywhere", "hybrid"
+          ]
+        },
+        "panel": "[role='dialog'], [class*='chatbot'], [class*='drawer'], [class*='chat']",
+        "text_input": [
+          "textarea[placeholder*='Type message' i]",
+          "input[placeholder*='Type message' i]",
+          "[contenteditable='true']",
+          "textarea:visible",
+          "input[type='text']:visible"
+        ],
+        "save_button": [
+          "[class*='chatbot' i] .sendMsg",
+          "[class*='chatbot' i] [class*='sendMsgbtn' i]",
+          "[class*='chatbot' i] [class*='send' i]:visible",
+          "button:has-text('Save')",
+          "button:has-text('Send')",
+          "button[class*='send']"
+        ],
+        "choice": [
+          "input[type='radio'], input[type='checkbox']",
+          "label:has(input[type='radio']), label:has(input[type='checkbox'])",
+          "[role='radio'], [role='checkbox']",
+          "[class*='ssrc__' i]",
+          "[class*='chip' i], [class*='option' i]",
+          "[class*='radio' i], [class*='checkbox' i]"
+        ],
+        "success_marker": [
+          "text=/successfully applied/i",
+          "text=/applied successfully/i",
+          "text=/application sent/i"
+        ],
+        "success_url_markers": ["saveapply", "myapply"],
+        "applied_marker": ["text=/^\\s*applied\\s*$/i", "[class*='applied' i]"]
+      }
+    },
+    "instahyre": {
+      "enabled": false,
+      "label": "Instahyre",
+      "login_url": "https://www.instahyre.com/login/",
+      "profile_url": "https://www.instahyre.com/candidate/profile/",
+      "logged_out_url_markers": ["login", "signup"],
+      "visit_only": false,
+      "selectors": {
+        "display_text": [],
+        "edit_button": [
+          "a:has-text('Edit Profile')",
+          "button:has-text('Edit Profile')",
+          "a[href*='profile/edit']"
+        ],
+        "text_field": [
+          "textarea[name='summary']",
+          "textarea[ng-model*='summary']",
+          "textarea:visible"
+        ],
+        "save_button": [
+          "button:visible:has-text('Save')",
+          "button:visible:has-text('Update')",
+          "button[type='submit']:visible"
+        ],
+        "success_marker": [
+          ".alert-success",
+          "[class*='success']:visible"
+        ]
+      }
+    }
+  }
+}

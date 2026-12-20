@@ -1,0 +1,359 @@
+<!doctype html>
+<!--
+  Stand-in for Naukri's recommended-jobs listing, copied in shape from a real
+  captured page:
+
+  - jobs live in four tabs (Profile / Applies / Preferences / You might like)
+    whose labels carry their own counts, and switching a tab replaces the list
+    in place with no navigation
+  - each job is an <article class="jobTuple"> carrying its id in data-job-id
+  - the title is a <p> and NOT a link, so there is no job URL anywhere
+  - two jobs appear under more than one tab, so de-duplication is exercised
+
+  Decoys on purpose: navigation links, an AmbitionBox reviews link inside every
+  card, and a promo card sharing the jobTuple class but carrying no job id.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Recommended Jobs | Mynaukri</title>
+  <style>
+    /* The real checkbox is an icon-font glyph with real dimensions; without a
+       size here the wrapper is zero-height and nothing can be clicked. */
+    .naukicon-ot-checkbox {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 1px solid #333;
+      cursor: pointer;
+    }
+    .tuple-check-box { display: inline-block; min-width: 18px; min-height: 18px; }
+    article.jobTuple { display: block; padding: 8px; border-bottom: 1px solid #eee; }
+    .chatbot_DrawerContentWrapper {
+      position: fixed; top: 0; right: 0; width: 380px; height: 100%;
+      background: #fff; border-left: 1px solid #ccc; padding: 16px;
+    }
+    #reply {
+      width: 90%; padding: 8px; min-height: 24px; border: 1px solid #999;
+    }
+    .ssrc__radio-btn-container { padding: 4px 0; }
+    .ssrc__label { padding: 4px 8px; display: inline-block; }
+    .sendMsg { padding: 8px 24px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/mnjuser/profile">My Profile</a>
+    <a href="/mnjuser/recommendedjobs">Recommended</a>
+    <a href="/mnjuser/savedjobs">Saved Jobs</a>
+  </nav>
+
+  <span>You can select upto 5 jobs to apply</span>
+  <span><button class="multi-apply-button typ-16Bold opaque-button" disabled="">Apply</button></span>
+
+  <!-- Question panel, hidden until Apply is clicked. Mirrors the real one:
+       a drawer holding one question at a time, a free-text box and Save. -->
+  <div class="chatbot_DrawerContentWrapper" role="dialog" style="display:none">
+    <!-- Messages and input sit in SIBLING containers, both matching "chat".
+         Scoping to the message list loses the input box, which is what broke
+         the first live run. -->
+    <div class="chatbot_MessageContainer" id="messages"></div>
+    <div class="chatbot_InputContainer">
+      <!-- Naukri's box is a contenteditable div submitted with Enter, and
+           there is no Save button for typed answers at all. -->
+      <div id="reply" class="textArea" contenteditable="true"
+           data-placeholder="Type message here..."></div>
+      <!-- Naukri's Save is a nest of divs, not a button, and the innermost
+           carries the handler. Selectors that said "button" found nothing, so
+           a ticked radio was never submitted. -->
+      <div class="sendMsgbtn_container" id="save" style="display:none">
+        <div class="send"><div class="sendMsg">Save</div></div>
+      </div>
+    </div>
+  </div>
+  <div id="applied-banner" style="display:none">Applied successfully</div>
+
+  <div class="tabs-container">
+    <div class="tab-list">
+      <div class="tab-wrapper" id="profile">
+        <div class="tab-list-item tab-list-active">Profile (4)</div>
+        <div class="border-div tab-list-active"></div>
+      </div>
+      <div class="tab-wrapper" id="apply">
+        <div class="tab-list-item">Applies (2)</div>
+        <div class="border-div"></div>
+      </div>
+      <div class="tab-wrapper" id="preference">
+        <div class="tab-list-item">Preferences (1)</div>
+        <div class="border-div"></div>
+      </div>
+      <div class="tab-wrapper" id="similar_jobs">
+        <div class="tab-list-item">You might like (2)</div>
+        <div class="border-div"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <footer><a href="/faq">Help</a></footer>
+
+  <script>
+    const JOBS = {
+      "250826000001": ["Java Backend Developer", "Acme Corp", "5-8 Yrs", "18-25 Lacs PA", "Bengaluru", "2 Days Ago", "Build and maintain Spring Boot services backed by Oracle."],
+      "250826000002": ["Senior Software Engineer", "Globex", "4-7 Yrs", "Not disclosed", "Pune", "11 Days Ago", "Own microservices end to end in a product team."],
+      "250826000003": ["Telecom OSS/BSS Developer", "Hooli", "5-10 Yrs", "20-28 Lacs PA", "Chennai", "Just Now", "Order management and fulfilment on a telecom stack."],
+      "250826000004": ["Backend Engineer - Oracle SQL", "Umbrella", "3-6 Yrs", "12-18 Lacs PA", "Remote", "5 Days Ago", "Tune queries and own the data access layer."],
+      "250826000005": ["Platform Engineer", "Initech", "6-9 Yrs", "22-30 Lacs PA", "Hyderabad", "1 Day Ago", "Kubernetes, pipelines and developer tooling."],
+      "250826000006": ["Full Stack Developer", "Soylent", "2-5 Yrs", "10-16 Lacs PA", "Noida", "30+ Days Ago", "React on the front, Node on the back."],
+      "250826000007": ["Associate Engineer", "Wonka Systems", "0-2 Yrs", "6-9 Lacs PA", "Gurugram", "3 Days Ago", "No screening questions: applying finishes on the spot."]
+    };
+
+    // Two ids appear twice on purpose: the union must collapse them.
+    const TABS = {
+      profile: ["250826000001", "250826000002", "250826000003", "250826000007"],
+      apply: ["250826000003", "250826000004"],
+      preference: ["250826000005"],
+      similar_jobs: ["250826000006", "250826000001"]
+    };
+
+    // Only some jobs are applied to by Naukri in-house; those are the ones
+    // that render a checkbox icon. The rest hand off to a company site.
+    const ELIGIBLE = ["250826000001", "250826000003", "250826000005",
+                      "250826000007"];
+
+    // Questions asked after Apply. 000003 deliberately asks something the
+    // answer bank does not know, to prove it stops instead of guessing.
+    // A question is free text, or a single-choice chip set, or a checkbox set
+    // where several apply. The message box stays mounted throughout, exactly
+    // as the real drawer does.
+    const QUESTIONS = {
+      "250826000001": [
+        { ask: "What is your notice period?" },
+        {
+          ask: "Are you willing to relocate to Bengaluru?",
+          type: "radio",
+          options: ["Yes", "No", "Maybe later"]
+        },
+        {
+          ask: "Which of these do you know?",
+          type: "checkbox",
+          options: ["Java", "Spring Boot", "Go", "Rust"]
+        },
+        { ask: "What is your expected CTC?" },
+        {
+          // A SECOND Yes/No question, so the document holds two inputs with
+          // id="Yes" by the time this one is answered.
+          ask: "Are you comfortable working from office all 5 days?",
+          type: "radio",
+          options: ["Yes", "No"]
+        },
+        {
+          // A skill question offered as bands rather than a text box. The
+          // bank holds one figure, and it matches none of these as text.
+          ask: "How many years of experience do you have in Java?",
+          type: "radio",
+          options: ["Fresher", "Less than 1 year", "1-2 years",
+                    "2-4 years", "4+ years"]
+        }
+      ],
+      "250826000003": [
+        { ask: "What is your notice period?" },
+        { ask: "Do you have a valid passport?" }
+      ],
+      "250826000005": [
+        { ask: "Are you willing to relocate to Bengaluru?" }
+      ]
+    };
+
+    const card = (id) => {
+      const [title, company, exp, sal, loc, posted, desc] = JOBS[id];
+      const box = ELIGIBLE.includes(id)
+        ? '<i class="dspIB naukicon naukicon-ot-checkbox"></i>' : '';
+      return `
+        <article class="jobTuple bgWhite z-depth-1 " data-job-id="${id}">
+          <div class="dspIB saveJobContainer tuple-check-box">${box}</div>
+          <div class="dspIB span-right">
+            <div class="jobTupleHeader">
+              <div class="info dspIB">
+                <p class="title ellipsis typ-16Bold" title="${title}">${title}</p>
+                <div class="mt-4 companyInfo subheading typ-14Bold ">
+                  <span class="companyWrapper">
+                    <span class="dspIB valignM subTitle ellipsis" title="${company}">${company}</span>
+                    <a class="reviewsCount typ-12Medium ver-line" href="https://www.ambitionbox.com/reviews/x-reviews" target="_blank">412 Reviews</a>
+                  </span>
+                </div>
+                <ul class="job-desc typ-14Medium">
+                  <li class="dspIB br2 ver-line placeHolderLi experience"><span title="${exp} " class="ellipsis dspIB valignM">${exp}</span></li>
+                  <li class="dspIB br2 ver-line placeHolderLi salary"><span title="${sal} " class="ellipsis dspIB valignM">${sal}</span></li>
+                  <li class="dspIB br2 ver-line placeHolderLi location"><span title="${loc} " class="ellipsis dspIB valignM">${loc}</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="dspIB job-description typ-14Medium"><span title="${desc}">${desc}</span></div>
+            <div class="jobTupleFooter mt-10">
+              <div class="type dspIB typ-11Regular plcHolder"><span class="dspIB valignM fw500">${posted}</span></div>
+              <div class="saveJobContainer fright typ-11Medium ot-save"><span class="dspIB valignM saveSpn typ-11Medium">save</span></div>
+            </div>
+          </div>
+        </article>`;
+    };
+
+    const PROMO = `
+      <article class="jobTuple bgWhite promoTuple">
+        <div class="jobTupleHeader"><p class="title ellipsis typ-16Bold">Upgrade to Naukri Premium</p></div>
+      </article>`;
+
+    function render(tabId) {
+      document.getElementById('list').innerHTML =
+        TABS[tabId].map(card).join('') + PROMO;
+    }
+
+    // --- apply flow ---------------------------------------------------------
+    let selected = [];
+    let queue = [];
+    const answers = [];
+
+    const panel = document.querySelector('.chatbot_DrawerContentWrapper');
+    const messagesEl = document.getElementById('messages');
+    const replyEl = document.getElementById('reply');
+    const saveBtn = document.getElementById('save');
+    const applyBtn = document.querySelector('.multi-apply-button');
+    let currentQuestion = null;
+    let currentOptions = null;
+
+    const GREETING = "Hi Shivam, thank you for showing interest. Kindly answer"
+      + " all the recruiter's questions to successfully apply for the job.";
+
+    function say(text, who) {
+      const bubble = document.createElement('div');
+      bubble.className = who === 'bot' ? 'botMsg msg' : 'userMsg msg';
+      bubble.textContent = text;
+      messagesEl.appendChild(bubble);
+    }
+
+    // Naukri's options: the input and its label are SIBLINGS, the label
+    // carrying the text, and a radio answers as soon as it is picked.
+    function offer(question) {
+      const wrap = document.createElement('div');
+      wrap.className = 'singleselect-radiobutton-container';
+      question.options.forEach((option) => {
+        const row = document.createElement('div');
+        row.className = 'ssrc__radio-btn-container';
+        row.innerHTML =
+          `<input type="${question.type}" id="${option}" name="radio-button"`
+          + ` value="${option}" class="ssrc__radio">`
+          + `<label for="${option}" class="ssrc__label">${option}</label>`;
+        wrap.appendChild(row);
+      });
+      messagesEl.appendChild(wrap);
+
+      // Picking an option is not answering: the real drawer waits for Save on
+      // radios too, and auto-advancing here hid a live failure for a while.
+      saveBtn.style.display = 'inline-block';
+      return wrap;
+    }
+
+    function refreshApplyButton() {
+      applyBtn.disabled = selected.length === 0;
+      applyBtn.textContent = selected.length
+        ? `Apply ${selected.length} Jobs` : 'Apply';
+    }
+
+    function showNextQuestion() {
+      if (!queue.length) {
+        panel.style.display = 'none';
+        document.getElementById('applied-banner').style.display = 'block';
+        selected = [];
+        currentQuestion = null;
+        refreshApplyButton();
+        return;
+      }
+      currentQuestion = queue.shift();
+      say(currentQuestion.ask, 'bot');
+      currentOptions = currentQuestion.options ? offer(currentQuestion) : null;
+      replyEl.textContent = '';
+    }
+
+    document.addEventListener('click', (event) => {
+      const box = event.target.closest('.tuple-check-box');
+      if (box && box.querySelector('i')) {
+        const id = box.closest('[data-job-id]').getAttribute('data-job-id');
+        selected = selected.includes(id)
+          ? selected.filter((x) => x !== id) : selected.concat([id]);
+        box.style.outline = selected.includes(id) ? '2px solid blue' : '';
+        refreshApplyButton();
+      }
+    });
+
+    applyBtn.addEventListener('click', () => {
+      if (!selected.length) return;
+      queue = selected.flatMap((id) => QUESTIONS[id] || []);
+      if (!queue.length) {
+        // No screening questions: the real site confirms straight away and
+        // never opens a drawer.
+        document.getElementById('applied-banner').style.display = 'block';
+        selected = [];
+        refreshApplyButton();
+        return;
+      }
+      messagesEl.innerHTML = '';
+      panel.style.display = 'block';
+      // The real drawer greets you first and only renders the question a
+      // couple of seconds later.
+      say(GREETING, 'bot');
+      setTimeout(showNextQuestion, 1800);
+    });
+
+    function submitAnswer() {
+      if (!currentQuestion) return;
+      let given;
+      if (currentOptions) {
+        given = Array.from(currentOptions.querySelectorAll('input'))
+          .filter((box) => box.checked)
+          .map((box) => box.value)
+          .join(', ');
+        if (!given) return;  // nothing picked: the panel would not advance
+        // Answered widgets are hidden rather than removed, as on the real
+        // site: two questions offering "Yes" then share an id.
+        currentOptions.style.display = 'none';
+        currentOptions.setAttribute('data-answered', '1');
+        currentOptions = null;
+        saveBtn.style.display = 'none';
+      } else {
+        given = (replyEl.textContent || '').trim();
+        if (!given) return;
+        replyEl.textContent = '';
+      }
+      answers.push({ question: currentQuestion.ask, answer: given });
+      window.__mockAnswers = answers;
+      say(given, 'user');
+      setTimeout(showNextQuestion, 400);
+    }
+
+    saveBtn.addEventListener('click', submitAnswer);
+    replyEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        submitAnswer();
+      }
+    });
+
+    document.querySelectorAll('.tab-wrapper').forEach((wrapper) => {
+      wrapper.addEventListener('click', () => {
+        document.querySelectorAll('.tab-list-item, .border-div').forEach((el) => {
+          el.classList.remove('tab-list-active');
+        });
+        wrapper.querySelectorAll('.tab-list-item, .border-div').forEach((el) => {
+          el.classList.add('tab-list-active');
+        });
+        // Real page swaps the list asynchronously; mimic that so the waiting
+        // logic is actually exercised.
+        setTimeout(() => render(wrapper.id), 400);
+      });
+    });
+
+    render('profile');
+  </script>
+</body>
+</html>

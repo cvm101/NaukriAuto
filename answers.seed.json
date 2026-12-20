@@ -1,0 +1,284 @@
+{
+  "_comment": [
+    "Template for the answer bank. Copied to answers.json on first use.",
+    "answers.json stays on this machine and is never committed, so your",
+    "answers never leave it. Fill the facts in with:",
+    "  bash answers.sh --fill          (Windows: .\\answers.ps1 -Fill)",
+    "and teach skills with: bash answers.sh --skill \"java=1 year\"",
+    "",
+    "facts        = the handful of values you actually decide once",
+    "skills       = how long you have used each technology, so that a question",
+    "               about one is answered per technology instead of with your",
+    "               total experience. Anything not listed stops the application.",
+    "questions    = phrasings seen in Naukri's apply chat, mapped to an answer",
+    "               built from those facts, so changing a fact updates every",
+    "               question that uses it.",
+    "home_cities  = where you actually live now, for \"are you living in X?\".",
+    "role_titles  = your own line of work, for \"experience as <title>\" questions."
+  ],
+  "facts": {
+    "total_experience": {"value": "", "prompt": "Total experience, e.g. '4 years 2 months'"},
+    "relevant_experience": {"value": "", "prompt": "Relevant experience in your main stack, e.g. '4 years'"},
+    "current_ctc": {"value": "", "prompt": "Current CTC, e.g. '12 LPA'"},
+    "expected_ctc": {"value": "", "prompt": "Expected CTC - a range is safer, e.g. '18-22 LPA'"},
+    "notice_period": {"value": "", "prompt": "Notice period, e.g. '60 days' or 'Immediate'"},
+    "notice_flexibility": {"value": "", "prompt": "Is notice negotiable / buyout available? e.g. 'Negotiable, buyout possible'"},
+    "current_location": {"value": "", "prompt": "Current location, e.g. 'Pune'"},
+    "preferred_locations": {"value": "", "prompt": "Preferred locations, e.g. 'Pune, Bengaluru, Remote'"},
+    "willing_to_relocate": {"value": "", "prompt": "Willing to relocate? e.g. 'Yes, for the right role'"},
+    "work_mode": {"value": "", "prompt": "Office/hybrid/remote preference, e.g. 'Comfortable with hybrid'"},
+    "shift_preference": {"value": "", "prompt": "Rotational or night shifts acceptable? e.g. 'Day shift preferred'"},
+    "current_company": {"value": "", "prompt": "Current employer"},
+    "current_designation": {"value": "", "prompt": "Current job title"},
+    "highest_qualification": {"value": "", "prompt": "Highest qualification, e.g. 'B.Tech Computer Science'"},
+    "graduation_year": {"value": "", "prompt": "Year of graduation, e.g. '2025'"},
+    "college": {"value": "", "prompt": "College or university of your highest qualification"},
+    "cgpa": {"value": "", "prompt": "Graduation CGPA or percentage, e.g. '7.5/10' or '72%'"},
+    "key_skills": {"value": "", "prompt": "Key skills, comma separated"},
+    "offers_in_hand": {"value": "", "prompt": "Any offers in hand? e.g. 'No'"},
+    "reason_for_change": {"value": "", "prompt": "Reason for change, one honest sentence"},
+    "notice_status": {"value": "", "prompt": "Are you currently serving notice? e.g. 'No, currently employed'"}
+  },
+  "skills": {},
+  "home_cities": [],
+  "role_titles": [],
+  "questions": [
+    {
+      "id": "notice_period",
+      "answer": "{notice_period}",
+      "match": [
+        "notice period",
+        "what is your notice period",
+        "how much notice period",
+        "official notice period"
+      ]
+    },
+    {
+      "id": "joining_time",
+      "answer": "I can join in {notice_period}.",
+      "match": [
+        "how soon can you join",
+        "when can you join",
+        "how early can you join",
+        "joining time",
+        "earliest joining date",
+        "how many days to join"
+      ]
+    },
+    {
+      "id": "notice_status",
+      "answer": "{notice_status}",
+      "match": [
+        "are you serving notice period",
+        "currently serving notice",
+        "last working day",
+        "have you resigned"
+      ]
+    },
+    {
+      "id": "notice_flexibility",
+      "answer": "{notice_flexibility}",
+      "match": [
+        "notice period negotiable",
+        "buyout option",
+        "can you buy out your notice",
+        "early release"
+      ]
+    },
+    {
+      "id": "current_ctc",
+      "answer": "{current_ctc}",
+      "match": [
+        "current ctc",
+        "present ctc",
+        "current salary",
+        "current annual ctc",
+        "existing ctc",
+        "current fixed ctc"
+      ]
+    },
+    {
+      "id": "expected_ctc",
+      "answer": "{expected_ctc}",
+      "match": [
+        "expected ctc",
+        "expected salary",
+        "salary expectation",
+        "salary expectations",
+        "what ctc are you looking for",
+        "expected annual ctc"
+      ]
+    },
+    {
+      "id": "total_experience",
+      "answer": "{total_experience}",
+      "match": [
+        "total experience",
+        "total years of experience",
+        "how many years of experience",
+        "overall experience",
+        "total work experience"
+      ]
+    },
+    {
+      "id": "relevant_experience",
+      "answer": "{relevant_experience}",
+      "match": [
+        "relevant experience",
+        "how many years of relevant experience",
+        "experience in this domain",
+        "hands on experience"
+      ]
+    },
+    {
+      "id": "willing_to_relocate",
+      "answer": "{willing_to_relocate}",
+      "match": [
+        "willing to relocate",
+        "ready to relocate",
+        "open to relocation",
+        "can you relocate",
+        "comfortable relocating"
+      ]
+    },
+    {
+      "id": "current_location",
+      "answer": "{current_location}",
+      "match": [
+        "current location",
+        "present location",
+        "where are you located",
+        "which city are you in",
+        "your base location"
+      ]
+    },
+    {
+      "id": "preferred_locations",
+      "answer": "{preferred_locations}",
+      "match": [
+        "preferred location",
+        "preferred locations",
+        "which locations are you looking for",
+        "location preference"
+      ]
+    },
+    {
+      "id": "work_mode",
+      "answer": "{work_mode}",
+      "match": [
+        "work from office",
+        "comfortable with work from office",
+        "5 days work from office",
+        "hybrid model",
+        "willing to work onsite",
+        "remote or hybrid"
+      ]
+    },
+    {
+      "id": "shift_preference",
+      "answer": "{shift_preference}",
+      "match": [
+        "rotational shift",
+        "night shift",
+        "comfortable with shifts",
+        "shift timings",
+        "us shift"
+      ]
+    },
+    {
+      "id": "current_company",
+      "answer": "{current_company}",
+      "match": [
+        "current company",
+        "present company",
+        "current employer",
+        "where are you working currently",
+        "current organization"
+      ]
+    },
+    {
+      "id": "current_designation",
+      "answer": "{current_designation}",
+      "match": [
+        "current designation",
+        "current role",
+        "current job title",
+        "present designation"
+      ]
+    },
+    {
+      "id": "highest_qualification",
+      "answer": "{highest_qualification}",
+      "match": [
+        "highest qualification",
+        "educational qualification",
+        "your qualification",
+        "highest degree"
+      ]
+    },
+    {
+      "id": "graduation_year",
+      "answer": "{graduation_year}",
+      "match": [
+        "year of passing",
+        "graduation year",
+        "when did you graduate",
+        "passing year"
+      ]
+    },
+    {
+      "id": "college",
+      "answer": "{college}",
+      "match": [
+        "which college",
+        "college name",
+        "name of your college",
+        "which university",
+        "university name",
+        "institute name"
+      ]
+    },
+    {
+      "id": "cgpa",
+      "answer": "{cgpa}",
+      "match": [
+        "cgpa",
+        "your cgpa",
+        "graduation percentage",
+        "percentage in graduation",
+        "aggregate marks",
+        "academic percentage"
+      ]
+    },
+    {
+      "id": "key_skills",
+      "answer": "{key_skills}",
+      "match": [
+        "key skills",
+        "your primary skills",
+        "which technologies do you know",
+        "technical skills"
+      ]
+    },
+    {
+      "id": "offers_in_hand",
+      "answer": "{offers_in_hand}",
+      "match": [
+        "offers in hand",
+        "any other offers",
+        "do you have any offer",
+        "holding any offer"
+      ]
+    },
+    {
+      "id": "reason_for_change",
+      "answer": "{reason_for_change}",
+      "match": [
+        "reason for change",
+        "reason for job change",
+        "why are you looking for a change",
+        "why do you want to switch"
+      ]
+    }
+  ]
+}

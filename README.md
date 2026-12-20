@@ -1,0 +1,149 @@
+# Profile Refresher & Auto-Apply
+
+A Playwright bot that keeps your Naukri (and optionally Instahyre) profile
+fresh and applies to matching jobs for you — while never submitting an answer
+it does not already know.
+
+## What it does
+
+1. **Refresh** — opens your profile, re-saves the resume headline with a tiny
+   change (trailing period toggles on and off), so the "last active" stamp
+   moves and recruiters see you.
+2. **Match** — collects the recommended-jobs feed, then filters by title
+   keywords, excluded stacks, experience range and locations, all from
+   `config.json`.
+3. **Apply** — for each eligible card: ticks it, clicks Apply, and answers
+   the recruiter's chat questions from your personal answer bank
+   (`answers.json`).
+4. **Never guesses** — a question the bank has no answer for **stops that
+   application** and reports it, instead of inventing something. You teach
+   the answer once (`bash answers.sh --learn "question=answer"`) and it is
+   handled everywhere from then on.
+5. **Audit log** — every submitted application, with the exact questions and
+   answers sent, is recorded in `logs/applications.jsonl`.
+
+## Privacy model
+
+Everything personal stays on your machine and is git-ignored:
+
+| File | What it holds |
+| --- | --- |
+| `config.json` | your match filters (skills, cities, experience), sync preference |
+| `answers.json` | your answers: facts, skills, learned questions |
+| `state.json`, `logs/` | run history and audit trail |
+| `browser-profile/` | your signed-in session cookies |
+
+The repo ships `config.example.json` and `answers.seed.json` templates. On
+first run they are copied to the real (ignored) files, which you then fill in.
+
+## Quick start (macOS / Linux)
+
+```bash
+bash install.sh        # venv + Playwright + Chromium
+bash login.sh          # sign in once; the session is reused after
+bash answers.sh --fill # fill your facts (experience, CTC, notice period…)
+bash answers.sh --skill "java=1 year 2 months"
+```
+
+Windows (PowerShell): `.\install.ps1`, `.\login.ps1`, `.\answers.ps1 -Fill`.
+
+## Daily use
+
+```bash
+.venv/bin/python run_refresh.py --headed      # refresh the profile
+bash apply.sh --apply                         # refresh + apply, capped and safe
+bash apply.sh                                 # apply pass without submitting
+.venv/bin/python status.py                    # what happened in the last runs
+```
+
+Windows equivalents: `.\refresh.ps1`, `.\apply.ps1 -Apply`, `.\status.ps1`.
+
+### Answer bank management
+
+```bash
+bash answers.sh                            # what is filled in, what is missing
+bash answers.sh --fill                     # interactive fill of empty facts
+bash answers.sh --set notice_period="60 days"
+bash answers.sh --learn "Are you willing to relocate?=Yes"
+bash answers.sh --skill "spring boot=3 years"
+bash answers.sh --forget-skill kotlin
+bash answers.sh --ask "What is your expected CTC?"   # test what it would answer
+```
+
+### Scheduling
+
+```bash
+bash schedule_mac.sh     # macOS launchd agent, three runs a day
+```
+
+Windows: `.\schedule_task.ps1` creates the Task Scheduler entry.
+
+## Sync between your own machines (optional, off by default)
+
+By default the bot is fully local: nothing is ever fetched or pushed, so
+`git pull` can never conflict with your answers. To have `answers.json` follow
+you between machines you control, host the repo in your **own private** remote
+and set in `config.json`:
+
+```json
+"sync": { "enabled": true }
+```
+
+When enabled, only `answers.json` is committed and pushed (config, logs and
+browser state never leave the machine). Both machines edit `answers.json`
+between syncs, so pulls **combine** the banks instead of stopping on a
+conflict: new questions and skills from either side are kept, and a field
+edited on both sides keeps this machine's value. A custom git merge driver
+(`.gitattributes`, registered automatically) does this even for a hand-run
+`git pull`.
+
+## How the answering works
+
+Questions in `answers.json` are matched to recruiter prompts by phrases:
+
+```json
+{
+  "id": "notice_period",
+  "answer": "{notice_period}",
+  "match": ["notice period", "what is your notice period"]
+}
+```
+
+The `answer` is a template filled from your `facts`, so changing a fact once
+updates every question that uses it. Learned answers are stored verbatim.
+Multiple-choice questions pick the option whose text matches the answer
+("60 days" → "No, 60 days notice"); skill questions answer per skill from the
+`skills` map, and pick the correct radio band ("1 year 2 months" → "1-2 years").
+
+## Tests
+
+```bash
+.venv/bin/python selftest.py   # pure-logic suites (match rules, answer bank, sync merge)
+```
+
+The tests use their own answer bank and their own browser profile; your real
+files are untouched.
+
+## Layout
+
+```
+refresher/          the library: browser, jobs, match, applier, answers, sync
+run_daily.py        refresh + apply + report in one command
+run_refresh.py      profile refresh only
+apply_jobs.py       the apply loop
+answer_bank.py      view/edit/learn answers
+login_setup.py      one-time sign-in helper
+status.py           last-run summary
+tools/              small probes for debugging selectors and pages
+tests/              end-to-end suites against local mock pages
+```
+
+## Disclaimer
+
+Automating activity on a job portal may be against its terms of service. Use
+at your own risk, keep the caps conservative (`batch_size`, `per_run_cap`,
+`daily_cap`), and read every application in the audit log.
+
+## License
+
+[MIT](LICENSE)
